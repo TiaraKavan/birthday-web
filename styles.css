@@ -1,0 +1,141 @@
+body {
+  background-color: #0e1353;
+  font-family: 'Patrick Hand', sans-serif;
+  text-align: center;
+  color: #f7f3f3;
+  margin: 0;
+  padding: 0;
+}
+
+/* Landing */
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.greeting, .mail {
+  font-size: 2em;
+}
+
+.envelope {
+  width: 40%;
+  max-width: 200px;
+  height: auto;
+}
+
+/* Birthday section */
+.birthday {
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+.balloons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.balloons img {
+  width: 30%;
+  max-width: 150px;
+  height: auto;
+}
+
+.lily, .cake, .gift {
+  width: 40%;
+  max-width: 200px;
+  height: auto;
+  margin: 1rem auto;
+  display: block;
+}
+
+.title {
+  margin-top: 1rem;
+  font-size: 2em;
+}
+
+/* Letter section */
+.letter {
+  max-width: 90%;
+  margin: 2rem auto;
+  font-size: 1.2em;
+  line-height: 1.5;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .greeting, .mail {
+    font-size: 1.5em;
+  }
+
+  .title {
+    font-size: 1.5em;
+  }
+
+  .letter {
+    font-size: 1em;
+  }
+
+  .balloons img {
+    width: 40%;
+    max-width: 120px;
+  }
+
+  .lily, .cake, .gift {
+    width: 60%;
+    max-width: 150px;
+  }
+}
+
+
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.typing {
+  display: inline-block;
+  font-size: 2em;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #f7f3f3; /* cursor */
+  width: 0; /* start hidden */
+  animation: typing 3s steps(20, end) forwards, blink 0.7s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.balloons-left, .balloons-right {
+  animation: floatAway 10s ease-in-out forwards;
+}
+
+@keyframes floatAway {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-200px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+

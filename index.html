@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Birthday</title>
+<link rel="stylesheet" href="styles.css" />	
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Patrick+Hand&display=swap" rel="stylesheet">
+</head>
+
+<body>   
+ 
+<section class="landing">
+  <p class="typing">hi my love!</p>
+
+  <img src="images/envelope.png" alt="Envelope" class="envelope"/>
+  <p class="mail">new mail incominggg.. scroll to open!</p>
+</section>
+
+<section class="birthday">
+  <div class="balloons">
+    <img src="images/balloons.png" alt="Balloons" class="balloons-left">
+    <img src="images/balloons.png" alt="Balloons" class="balloons-right">
+  </div>
+  <img src="images/lily.png" alt="Lily" class="lily">
+  <img src="images/cake.png" alt="Cake" class="cake">
+  <img src="images/gift.png" alt="Gift" class="gift">
+  <h1 class="title">happy happy birthday baby!</h1>
+</section>
+
+<section class="letter">
+   
+  <p> HAPPY HAPPY HAPPY BIRTHDAY MY LOVEE, MY ENTIRE LIFE, MY PAST MY PRESENT MY FUTURE, MY WHOLEEE WORLDDD okay sorry sorry lol </p>
+
+<p> Liam you truly underestimate the love i have for you, not even the earth itself could fit all my love! as we celebrate YOU today i wanna remind you of how special you really are. you don’t know how unique it is to find someone like you today my love and that’s only one of the MANY never ending reasons why i love you. </p>
+
+<p>
+you’ve changed my life in such immaculate ways and honestly contributed HEAVILY to who i’ve become today. the impact you’ve had on my entire life is honestly so profound, i cannot explain to you enough how truly grateful i am to have you in my life. 
+ </p>   
+
+<p>
+it honestly feels like no matter how many times we choose to split, the Lord keeps bringing us back together and i truly truly feel it’s for a good reason! i cannot WAITTT to spend and celebrate every single birthday of yours w you (inshallah) well… if you don’t mind…can i just steal one tiny wish from your birthday cake so i can make sure it happens! 
+</p>
+
+<p>
+you deserve all the happiness, success, and love in the world this year my love because you’re truly one of a kind. i hope this new chapter will bring you everything you’ve been working for and more. thank you for being you, for ALWAYS ALWAYS making me smile and for always giving me someone to lean on. i hope today is filled with everything that makes you happiest. i love you endlessly and more than words could ever express i hope you have an amazing birthday my love! </p>
+
+
+
+<p>happy birthday my lilyy ❤️</p>
+
+</section>
+
+<canvas id="confetti-canvas"></canvas>
+<script>
+  const confettiCanvas = document.getElementById("confetti-canvas");
+  const ctx = confettiCanvas.getContext("2d");
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+
+  const confettiPieces = [];
+  const colors = ["#f7f3f3", "#ff69b4", "#ffd700", "#00ced1", "#adff2f"];
+
+  function ConfettiPiece() {
+    this.x = Math.random() * confettiCanvas.width;
+    this.y = Math.random() * confettiCanvas.height;
+    this.size = Math.random() * 8 + 4;
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+    this.speedX = Math.random() * 6 - 3; // burst sideways
+    this.speedY = Math.random() * -6;    // burst upward
+    this.gravity = 0.2;
+  }
+
+  function createConfetti(count) {
+    for (let i = 0; i < count; i++) {
+      confettiPieces.push(new ConfettiPiece());
+    }
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    confettiPieces.forEach(p => {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+
+      p.x += p.speedX;
+      p.y += p.speedY;
+      p.speedY += p.gravity;
+    });
+    requestAnimationFrame(drawConfetti);
+  }
+
+  // Burst on page load
+  window.onload = () => {
+    createConfetti(200);
+    drawConfetti();
+
+    // Stop after 5 seconds
+    setTimeout(() => {
+      confettiPieces.length = 0; // clear array
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }, 5000);
+  };
+</script>
+
+
+
+</body>
+</html>
